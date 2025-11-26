@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>정다솜 - 스마트팜 개발자 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #ffffff; /* 순수한 흰색으로 변경 */
+            color: #2d3748;
+        }
+        .section-fade-in {
+            animation: fadeIn 1s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .nav-active {
+            color: #000000; /* Pure Black for active state */
+            border-bottom: 2px solid #000000;
+        }
+    </style>
+    <!-- Chosen Palette: Modern Black & White (Monochrome, Professional, and Clean) --><!-- Application Structure Plan: 
+         1. Hero Section: Simple Name + Intro.
+         2. About Dashboard: A concise profile overview utilizing icons.
+         3. Features Section: New section for MBTI, Education, and Hobbies using card layout.
+         4. CTA Footer: Direct action buttons.
+         This structure is streamlined for a simple student profile presentation.
+    --><!-- Visualization & Content Choices:
+         1. Goal: Present personal info friendly. -> Viz: Card layout with FontAwesome icons. -> Interaction: None/Static. -> Justification: Clear readability.
+         2. CONFIRMATION: Visualization sections (Charts/Vision) have been removed per user request.
+    --><!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. --></head>
+<body class="antialiased">
+
+    <!-- Navigation --><nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-stone-700"><i class="fas fa-home text-gray-800 mr-2"></i>나의 홈페이지</span>
+                </div>
+                <div class="flex items-center space-x-4 md:space-x-8 text-sm font-medium text-stone-500">
+                    <button onclick="scrollToSection('home')" class="hover:text-black transition-colors" id="nav-home">홈</button>
+                    <button onclick="scrollToSection('about')" class="hover:text-black transition-colors" id="nav-about">소개</button>
+                    <button onclick="scrollToSection('features')" class="hover:text-black transition-colors" id="nav-features">특징</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content --><main class="w-full overflow-hidden">
+
+        <!-- Hero Section (Simplified) --><section id="home" class="relative pt-20 pb-32 flex items-center justify-center min-h-[60vh] text-center px-4 section-fade-in" style="animation-delay: 0.1s;">
+            <div class="max-w-4xl mx-auto">
+                <!-- 학생 아이콘 추가 -->
+                <i class="fas fa-user-graduate text-6xl text-gray-800 mb-8"></i>
+                <h1 class="text-5xl md:text-7xl font-extrabold text-stone-900 mb-6 leading-tight">
+                    정다솜
+                </h1>
+                <p class="text-xl md:text-2xl text-stone-700 font-medium mb-10 max-w-3xl mx-auto">
+                    안녕하세요!! 목포에서 온 전북대학교 스마트팜학과 25학번 정다솜 입니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- About Section (Modified) --><section id="about" class="py-20 bg-white border-y border-stone-200 section-fade-in" style="animation-delay: 0.3s;">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-stone-800">About Me</h2>
+                    <div class="w-16 h-1 bg-gray-900 mx-auto mt-4 rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Content now spans full width for better mobile/desktop appearance --><div class="bg-white p-8 rounded-2xl shadow-sm border border-stone-100 md:col-span-2">
+                        <p class="text-lg text-stone-700 leading-relaxed mb-6">
+                            안녕하세요, 저는 전라남도 목포에서 태어난 2006년생 정다솜입니다.
+                        </p>
+                        
+                        <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                            <!-- 배경색 bg-stone-100 -> bg-gray-50 으로 변경하여 흰 바탕색과의 구분 유지 -->
+                            <div class="flex flex-col items-center space-y-1 text-stone-600 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-map-marker-alt text-gray-700 text-2xl"></i>
+                                <span class="text-sm font-medium">목포</span>
+                            </div>
+                            <div class="flex flex-col items-center space-y-1 text-stone-600 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-university text-gray-700 text-2xl"></i>
+                                <span class="text-sm font-medium">전북대학교</span>
+                            </div>
+                            <div class="flex flex-col items-center space-y-1 text-stone-600 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-seedling text-gray-700 text-2xl"></i>
+                                <span class="text-sm font-medium">스마트팜학과</span>
+                            </div>
+                            <div class="flex flex-col items-center space-y-1 text-stone-600 p-3 bg-gray-50 rounded-lg">
+                                <i class="fas fa-birthday-cake text-gray-700 text-2xl"></i>
+                                <span class="text-sm font-medium">2006년생 (20세)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Section (UPDATED) --><section id="features" class="py-20 bg-white border-y border-stone-200 section-fade-in" style="animation-delay: 0.5s;">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-stone-800">특징 (Features)</h2>
+                    <div class="w-16 h-1 bg-gray-900 mx-auto mt-4 rounded-full"></div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Card 1: MBTI -->
+                    <!-- 배경색 bg-stone-50 -> bg-white 로 변경 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-stone-200 text-center">
+                        <i class="fas fa-brain text-4xl text-gray-700 mb-4"></i>
+                        <h3 class="text-xl font-bold text-stone-700 mb-3">MBTI</h3>
+                        <p class="text-2xl text-stone-800 font-extrabold mb-1">ISTP</p>
+                        <p class="text-sm text-stone-500 mt-1">(논리적이고 뛰어난 문제 해결사)</p>
+                    </div>
+
+                    <!-- Card 2: Educational Background (학력사항) - UPDATED AND REVERSED -->
+                    <!-- 배경색 bg-stone-50 -> bg-white 로 변경 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-stone-200 text-center">
+                        <i class="fas fa-graduation-cap text-4xl text-gray-700 mb-4"></i>
+                        <h3 class="text-xl font-bold text-stone-700 mb-3">학력사항</h3>
+                        <div class="text-sm text-left mx-auto max-w-[200px] space-y-2 text-stone-600">
+                            <p>목포대연초등학교</p>
+                            <p>목포홍일중학교</p>
+                            <p>목포홍일고등학교</p>
+                            <p class="font-medium">전북대학교 (스마트팜학과)</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Hobbies (취미) - UPDATED -->
+                    <!-- 배경색 bg-stone-50 -> bg-white 로 변경 -->
+                    <div class="bg-white p-6 rounded-xl shadow-md border border-stone-200 text-center">
+                        <i class="fas fa-heart text-4xl text-gray-700 mb-4"></i>
+                        <h3 class="text-xl font-bold text-stone-700 mb-3">취미</h3>
+                        <div class="text-sm space-y-3 text-stone-600">
+                            <div class="border-b pb-2 border-stone-200">
+                                <p class="text-lg font-medium text-stone-800">축구</p>
+                                <p class="text-sm text-stone-500">주 포지션: 풀백 (모든 포지션 소화 가능)</p>
+                            </div>
+                            <div>
+                                <p class="text-lg font-medium text-stone-800">게임</p>
+                                <p class="text-sm text-stone-500">주요 종목: 롤, 피파, 오버워치, 배그</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- CTA / Footer (MODIFIED: Color scheme updated to Monochrome) --><section id="contact" class="py-20 bg-gray-900 section-fade-in">
+            <div class="max-w-4xl mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold text-white mb-8">궁금한 점이 있으시면 편하게 연락주세요!!</h2>
+                
+                <div id="contactButtonContainer" class="flex flex-col sm:flex-row justify-center gap-6">
+                    <!-- Button to show contact details --><button id="showContactButton" onclick="showContactDetails()" class="bg-white text-gray-900 hover:bg-gray-100 font-bold py-4 px-8 rounded-full shadow-lg transition-transform transform hover:-translate-y-1 flex items-center justify-center">
+                        <i class="fas fa-phone-alt mr-2"></i> 연락처 확인하기
+                    </button>
+                </div>
+                
+                <!-- Contact Details Container (Initially Hidden, color scheme updated) --><div id="contactDetailsContainer" class="hidden mt-8 text-left bg-gray-800 p-8 rounded-xl shadow-inner max-w-xl mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Email --><div class="text-center p-4 bg-gray-900 rounded-lg">
+                            <i class="fas fa-envelope text-2xl text-white mb-2"></i>
+                            <p class="font-medium text-gray-400">이메일</p>
+                            <p class="text-white text-lg font-semibold break-all mt-1">yulove602@naver.com</p>
+                        </div>
+                        <!-- Phone --><div class="text-center p-4 bg-gray-900 rounded-lg">
+                            <i class="fas fa-phone-alt text-2xl text-white mb-2"></i>
+                            <p class="font-medium text-gray-400">전화번호</p>
+                            <p class="text-white text-lg font-semibold mt-1">010-6643-1714</p>
+                        </div>
+                        <!-- Instagram --><div class="text-center p-4 bg-gray-900 rounded-lg">
+                            <i class="fab fa-instagram text-2xl text-white mb-2"></i>
+                            <p class="font-medium text-gray-400">인스타그램</p>
+                            <p class="text-white text-lg font-semibold mt-1">@da_som_06</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Reinstated Copyright Text --><div class="mt-16 text-gray-400 text-sm">
+                    &copy; 2024 Jeong Dasom. All rights reserved. <br>
+                    전북대학교 스마트팜학과
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                const navHeight = 64; // Approximate height of the sticky nav
+                const elementPosition = element.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + window.pageYOffset - navHeight;
+        
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: "smooth"
+                });
+            }
+        }
+
+        // Highlight active section on scroll
+        window.addEventListener('scroll', () => {
+            const sections = ['home', 'about', 'features']; // 'features' added
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(current => {
+                const sectionHeight = document.getElementById(current).offsetHeight;
+                const sectionTop = document.getElementById(current).offsetTop - 100;
+                const sectionId = current;
+                const navLink = document.getElementById('nav-' + sectionId);
+                
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    if(navLink) navLink.classList.add('nav-active');
+                } else {
+                    if(navLink) navLink.classList.remove('nav-active');
+                }
+            });
+        });
+
+        // --- Contact Details Visibility ---
+        function showContactDetails() {
+            const buttonContainer = document.getElementById('contactButtonContainer');
+            const detailsContainer = document.getElementById('contactDetailsContainer');
+            
+            if (buttonContainer && detailsContainer) {
+                // Hide the button
+                buttonContainer.classList.add('hidden');
+                // Show the details
+                detailsContainer.classList.remove('hidden');
+            }
+        }
+        
+    </script>
+</body>
+</html>
+
+
